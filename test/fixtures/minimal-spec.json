@@ -1,0 +1,295 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Minimal OpenProject API v3",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v3/projects": {
+      "get": {
+        "operationId": "list_projects",
+        "summary": "List projects",
+        "tags": ["Projects"],
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_project",
+        "summary": "Create project",
+        "tags": ["Projects"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "identifier": { "type": "string" }
+                },
+                "required": ["name"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v3/projects/{id}": {
+      "get": {
+        "operationId": "View_project",
+        "summary": "View project",
+        "tags": ["Projects"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      },
+      "patch": {
+        "operationId": "Update_Project",
+        "summary": "Update project",
+        "tags": ["Projects"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "identifier": { "type": "string" }
+                },
+                "required": ["name"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/api/v3/work_packages": {
+      "get": {
+        "operationId": "list_work_packages",
+        "summary": "List work packages",
+        "tags": ["Work Packages"],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      },
+      "post": {
+        "operationId": "create_work_package",
+        "summary": "Create work package",
+        "tags": ["Work Packages"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "subject": { "type": "string" }
+                },
+                "required": ["subject"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" }
+        }
+      }
+    },
+    "/api/v3/work_packages/{id}": {
+      "get": {
+        "operationId": "view_work_package",
+        "summary": "View work package",
+        "tags": ["Work Packages"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/api/v3/users": {
+      "get": {
+        "operationId": "list_users",
+        "summary": "List users",
+        "tags": ["Users"],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/api/v3/users/{id}": {
+      "get": {
+        "operationId": "get_user",
+        "summary": "Get user",
+        "tags": ["Users"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/api/v3/queries": {
+      "get": {
+        "operationId": "List_queries",
+        "summary": "List queries",
+        "tags": ["Queries"],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/api/v3/queries/{id}": {
+      "get": {
+        "operationId": "View_query",
+        "summary": "View query",
+        "tags": ["Queries"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/api/v3/statuses": {
+      "get": {
+        "operationId": "list_statuses",
+        "summary": "List statuses",
+        "tags": ["Statuses"],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      }
+    },
+    "/api/v3/time_entries": {
+      "get": {
+        "operationId": "list_time_entries",
+        "summary": "List time entries",
+        "tags": ["Time Entries"],
+        "responses": {
+          "200": { "description": "OK" }
+        }
+      },
+      "post": {
+        "operationId": "create_time_entry",
+        "summary": "Create time entry",
+        "tags": ["Time Entries"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "hours": { "type": "string" }
+                },
+                "required": ["hours"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" }
+        }
+      }
+    },
+    "/api/v3/relations/{id}": {
+      "delete": {
+        "operationId": "delete_relation",
+        "summary": "Delete relation",
+        "tags": ["Relations"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Deleted" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProjectCreate": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "identifier": { "type": "string" }
+        },
+        "required": ["name"]
+      },
+      "WorkPackageCreate": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string" }
+        },
+        "required": ["subject"]
+      },
+      "TimeEntryCreate": {
+        "type": "object",
+        "properties": {
+          "hours": { "type": "string" }
+        },
+        "required": ["hours"]
+      }
+    }
+  }
+}

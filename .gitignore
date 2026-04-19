@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+.openapi-cache/
+*.log
+.vscode/
+.DS_Store

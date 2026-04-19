@@ -1,0 +1,56 @@
+{
+  "name": "openproject-mcp-server",
+  "version": "0.1.0",
+  "description": "OpenProject API v3 MCP server for self-hosted and older OpenProject installations",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist coverage .openapi-cache",
+    "dev": "tsx src/index.ts",
+    "lint": "eslint .",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke": "tsx scripts/smoke-test.ts",
+    "spec:refresh": "tsx scripts/refresh-spec.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "openproject",
+    "openapi",
+    "typescript",
+    "model-context-protocol"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "openproject-mcp-server": "./dist/index.js"
+  },
+  "dependencies": {
+    "@apidevtools/swagger-parser": "^12.1.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "ajv": "^8.18.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.8.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "eslint": "^9.39.4",
+    "globals": "^17.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.58.2",
+    "vitest": "^3.2.4"
+  }
+}
