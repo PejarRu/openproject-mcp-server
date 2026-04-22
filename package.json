@@ -1,7 +1,7 @@
 {
   "name": "openproject-mcp-server",
   "version": "0.1.0",
-  "description": "OpenProject API v3 MCP server for self-hosted and older OpenProject installations",
+  "description": "OpenProject MCP server for Claude Desktop, Cursor, Cline, Windsurf, OpenClaw, and other MCP clients using OpenProject API v3",
   "directories": {
     "test": "test"
   },
@@ -20,14 +20,35 @@
   "keywords": [
     "mcp",
     "openproject",
+    "openproject-mcp",
+    "model-context-protocol",
+    "claude-desktop",
+    "cursor",
+    "cline",
+    "windsurf",
+    "openclaw",
     "openapi",
-    "typescript",
-    "model-context-protocol"
+    "project-management",
+    "self-hosted",
+    "typescript"
   ],
   "author": "",
   "license": "MIT",
   "type": "module",
   "private": false,
+  "homepage": "https://github.com/PejarRu/openproject-mcp-server#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PejarRu/openproject-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PejarRu/openproject-mcp-server/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=20"
   },
