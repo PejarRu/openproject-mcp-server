@@ -633,7 +633,12 @@ export function registerTools(server: McpServer, services: AppServices): void {
     'update_work_package',
     {
       title: 'Update Work Package',
-      description: 'Update a work package. Blocked unless OPENPROJECT_WRITE_ENABLED=true.',
+      description:
+        'Update a work package. Blocked unless OPENPROJECT_WRITE_ENABLED=true.\n\n' +
+        'The OpenProject API requires a `lockVersion` for optimistic concurrency control. This tool ' +
+        'fetches it automatically via GET before the PATCH, so callers do not need to provide it.\n\n' +
+        'To update status, type, assignee, or other linked fields, use the `body` parameter with `_links`, e.g.:\n' +
+        '`{"_links": {"status": {"href": "/api/v3/statuses/<id>"}}}`',
       inputSchema: {
         id: idSchema,
         subject: z.string().optional(),
@@ -646,10 +651,25 @@ export function registerTools(server: McpServer, services: AppServices): void {
         { operationId: 'update_work_package' },
         { path: '/api/v3/work_packages/{id}', method: 'PATCH' },
       ]);
+
+      // OpenProject requires lockVersion (optimistic locking) in every PATCH body.
+      // Auto-fetch it from the current work package so callers don't need to supply it.
+      const body = minimalWorkPackageBody(args);
+      if (body.lockVersion === undefined) {
+        const current = await services.client.request({
+          method: 'GET',
+          path: `/api/v3/work_packages/${args.id}`,
+        });
+        const lockVersion = (current.data as Record<string, unknown>)?.lockVersion;
+        if (lockVersion !== undefined) {
+          body.lockVersion = lockVersion;
+        }
+      }
+
       const result = await invokeCatalogOperation(services, {
         operationId: operation.operationId,
         pathParams: { id: args.id },
-        body: minimalWorkPackageBody(args),
+        body,
       });
       return toolSuccess(result, 'Work package updated');
     },
